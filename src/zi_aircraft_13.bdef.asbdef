@@ -1,0 +1,62 @@
+managed implementation in class zbp_i_aircraft_13 unique;
+strict ( 2 );
+
+define behavior for ZI_Aircraft_13 alias Aircraft
+persistent table zaircraft_13
+lock master
+authorization master ( instance )
+etag master LocalLastChangedAt
+
+{
+//    total etag LastChangedAt;
+  create ( authorization : global );
+  update;
+  delete;
+  field (mandatory : create, readonly : update ) AircraftId;
+  field(readonly)LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  association _Contract { create; }
+  mapping for zaircraft_13{
+  AircraftId = aircraft_id;
+  Msn = msn;
+  Registration = registration;
+  AircraftType = aircraft_type;
+  EngineType = engine_type ;
+  CyclesToService = cycles_to_service;
+  MaxTakeoffWeight = max_takeoff_weight;
+  WeightUnit = weight_unit;
+  LocalCreatedBy = local_created_by;
+  LocalCreatedAt = local_created_at;
+  LocalLastChangedBy = local_last_changed_by;
+  LocalLastChangedAt = local_last_changed_at;
+  LastChangedAt = last_changed_at;
+  }
+}
+
+define behavior for ZI_LeaseContract_13 alias LeaseContract
+persistent table zlease_con_13
+lock dependent by _Aircraft
+authorization dependent by _Aircraft
+etag dependent by _Aircraft
+{
+  update;
+  delete;
+  field ( mandatory: create, readonly: update ) ContractNo;
+  field ( readonly ) AircraftId;
+  field(readonly)LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, ContractLastChangedAt;
+  association _Aircraft;
+  mapping for zlease_con_13{
+     ContractNo         = contract_no;
+   AircraftId         = aircraft_id;
+   OperatorName       = operator_name;
+   ContractType       = contract_type;
+   StartDate          = start_date;
+   EndDate            = end_date;
+   MonthlyRent        = monthly_rent;
+   Currency           = currency;
+   Status             = status;
+   LocalCreatedBy     = local_created_by;
+   LocalCreatedAt     = local_created_at;
+   LocalLastChangedBy = local_last_changed_by;
+   ContractLastChangedAt = local_last_changed_at;
+  }
+}

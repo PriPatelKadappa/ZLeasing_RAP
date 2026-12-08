@@ -14,7 +14,7 @@ define view entity ZC_LeaseContract_13 as projection on ZI_LeaseContract_13
     MonthlyRent,
     Currency,
     Status,
-    LocalLastChangedAt,
+    ContractLastChangedAt,
     
     /* Associations */
     _Aircraft : redirected to parent ZC_Aircraft_13 

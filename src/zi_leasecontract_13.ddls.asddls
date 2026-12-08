@@ -23,7 +23,7 @@ local_created_at as LocalCreatedAt,
 @Semantics.user.localInstanceLastChangedBy: true
 local_last_changed_by as LocalLastChangedBy,
 @Semantics.systemDateTime.localInstanceLastChangedAt: true
-local_last_changed_at as LocalLastChangedAt,
+local_last_changed_at as ContractLastChangedAt,
 //@Semantics.systemDateTime.lastChangedAt: true
 //last_changed_at as LastChangedAt   -- aircraft only
     _Aircraft
