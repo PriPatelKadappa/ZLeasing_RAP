@@ -13,6 +13,10 @@ define root view entity ZC_Aircraft_13 as projection on ZI_Aircraft_13
     @Semantics.quantity.unitOfMeasure: 'WeightUnit'
     MaxTakeoffWeight,
     WeightUnit,
+    LocalLastChangedAt,
+    LastChangedAt,
+    
+   
     /* Associations */
     _Contract:redirected to composition child ZC_LeaseContract_13
 }

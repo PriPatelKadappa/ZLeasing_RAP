@@ -2,7 +2,7 @@
 @EndUserText.label: 'Contract Projection'
 @Metadata.ignorePropagatedAnnotations: true
 @Metadata.allowExtensions: true
-define view entity ZC_LeaseContract_13 as projection on ZI_LEASECONTRACT_13
+define view entity ZC_LeaseContract_13 as projection on ZI_LeaseContract_13
 {
     key ContractNo,
     AircraftId,
@@ -14,6 +14,8 @@ define view entity ZC_LeaseContract_13 as projection on ZI_LEASECONTRACT_13
     MonthlyRent,
     Currency,
     Status,
+    LocalLastChangedAt,
+    
     /* Associations */
     _Aircraft : redirected to parent ZC_Aircraft_13 
 }
