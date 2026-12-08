@@ -1,0 +1,41 @@
+@Metadata.layer: #CORE
+ @UI.headerInfo: {
+ typeName: 'Aircraft',
+ typeNamePlural: 'Aircraft',
+ title:{
+ type: #STANDARD,
+ label: 'Registration',
+ value: 'Registration'
+ }
+ }
+
+annotate entity ZC_Aircraft_13
+    with 
+{
+
+   @UI.lineItem: [{ position: 10 }]
+   @EndUserText.label: 'Registration'
+    Registration;
+
+    @UI.lineItem: [{ position: 20 }]
+     @EndUserText.label: 'MSN'
+         Msn;
+         
+         @UI.lineItem: [{ position: 30 }]
+          @EndUserText.label: 'Aircraft Type'
+         AircraftType;
+         @UI.lineItem: [{ position: 40 }]
+          @EndUserText.label: 'Engine Type'
+         EngineType;
+         @UI.lineItem: [{ position: 50 }]
+          @EndUserText.label: 'Cycles Remaining to Service'
+         CyclesToService;
+         @UI.lineItem: [{ position: 60 }]
+          @EndUserText.label: 'Maximum Take off Weight'
+         MaxTakeoffWeight;
+         
+         /* Associations */
+         
+//         _Contract;
+    
+}

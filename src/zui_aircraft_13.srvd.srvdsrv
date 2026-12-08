@@ -1,0 +1,5 @@
+@EndUserText.label: 'Aircraft Leasing Service'
+define service ZUI_AIRCRAFT_13 {
+  expose ZC_Aircraft_13      as LeasedAircraft;
+  expose ZC_LeaseContract_13 as LeaseContract;
+}

@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+@UI:{
+headerInfo:{
+typeName: 'Contract',
+typeNamePlural: 'Contracts',
+title:{
+
+type: #STANDARD,
+label: 'Contract Number',
+value: 'ContractNo'
+
+}
+
+}
+}
+annotate entity ZC_LeaseContract_13
+    with 
+{
+    @UI.lineItem: [{ position: 10 }]
+    @EndUserText.label: 'Contract Number'
+    ContractNo;
+      @UI.lineItem: [{ position: 20 }]
+    @EndUserText.label: 'Operator Name'
+    OperatorName;
+      @UI.lineItem: [{ position: 30 }]
+    @EndUserText.label: 'Contract Type'
+    ContractType;
+      @UI.lineItem: [{ position: 40 }]
+    @EndUserText.label: 'Start Date'
+    StartDate;
+      @UI.lineItem: [{ position: 50 }]
+    @EndUserText.label: 'End Date'
+    EndDate;
+      @UI.lineItem: [{ position: 60 }]
+    @EndUserText.label: 'Monthly Rent'
+    MonthlyRent;
+     @UI.lineItem: [{ position: 70 }]
+    @EndUserText.label: 'Status'
+    Status;
+    /* Associations */
+   
+    
+}
