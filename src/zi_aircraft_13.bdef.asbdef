@@ -1,9 +1,10 @@
 managed implementation in class zbp_i_aircraft_13 unique;
 strict ( 2 );
-
+with draft;
 define behavior for ZI_Aircraft_13 alias Aircraft
 persistent table zaircraft_13
-lock master
+draft table zaircraft_d_13
+lock master total etag LastChangedAt
 authorization master ( instance )
 etag master LocalLastChangedAt
 
@@ -14,6 +15,11 @@ etag master LocalLastChangedAt
   delete;
   field (mandatory : create, readonly : update ) AircraftId;
   field(readonly)LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  draft action Edit;
+draft action Activate optimized;
+draft action Discard;
+draft action Resume;
+draft determine action Prepare;
   association _Contract { create; }
   mapping for zaircraft_13{
   AircraftId = aircraft_id;
@@ -34,6 +40,7 @@ etag master LocalLastChangedAt
 
 define behavior for ZI_LeaseContract_13 alias LeaseContract
 persistent table zlease_con_13
+draft table zlease_d_13
 lock dependent by _Aircraft
 authorization dependent by _Aircraft
 etag dependent by _Aircraft

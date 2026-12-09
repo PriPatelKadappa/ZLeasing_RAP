@@ -2,7 +2,9 @@
 @EndUserText.label: 'Aircraft Projection'
 @Metadata.ignorePropagatedAnnotations: true
 @Metadata.allowExtensions: true
-define root view entity ZC_Aircraft_13 as projection on ZI_Aircraft_13
+define root view entity ZC_Aircraft_13
+ provider contract transactional_query
+  as projection on ZI_Aircraft_13
 {
     key AircraftId,
     Msn,
