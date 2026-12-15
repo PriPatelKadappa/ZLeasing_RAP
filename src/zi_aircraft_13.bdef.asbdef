@@ -46,6 +46,7 @@ authorization dependent by _Aircraft
 etag dependent by _Aircraft
 {
   update;
+  validation validateDates on save { create; update; field StartDate, EndDate; }
   delete;
   field ( mandatory: create, readonly: update ) ContractNo;
   field ( readonly ) AircraftId;
