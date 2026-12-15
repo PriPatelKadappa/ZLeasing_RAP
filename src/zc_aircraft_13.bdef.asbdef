@@ -19,6 +19,6 @@ define behavior for ZC_LeaseContract_13 alias LeaseContract
 {
   use update;
   use delete;
-
+   use action terminate;
   use association _Aircraft { with draft; }
 }

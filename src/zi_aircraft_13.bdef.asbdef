@@ -48,6 +48,7 @@ etag dependent by _Aircraft
   update;
   validation validateDates on save { create; update; field StartDate, EndDate; }
   delete;
+  action (authorization : none) terminate result [1] $self;
   field ( mandatory: create, readonly: update ) ContractNo;
   field ( readonly ) AircraftId;
   field(readonly)LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, ContractLastChangedAt;
